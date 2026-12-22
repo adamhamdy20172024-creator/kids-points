@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نقاط الأولاد</title>
+<meta name="claude:search" content="تطبيق عائلي لتتبع نقاط الأولاد. شاشة رئيسية بترتيب الأولاد وإجمالي نقاط الأسبوع وأقرب مكافأة، مع إضافة نقاط وخصمها واستبدالها بمكافآت. بسيط بخلفية فاتحة وأرقام كبيرة، يشبه لوحة النجوم المنزلية.">
+
+<meta name="theme-color" content="#17313a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نقاط الأولاد">
+<link rel="apple-touch-icon" id="ico">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9f0ee;--card:#fff;--ink:#17313a;--mute:#5f7a80;--gold:#f2a900;--ok:#1f8a5b;--bad:#c2410c;--line:#cfdcd9}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1f24;--card:#183039;--ink:#e8f1ef;--mute:#9bb5b9;--line:#2b4650}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+h1{font-size:26px;margin:0;font-weight:800}
+h2{font-size:17px;margin:22px 0 8px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mute);margin-inline-end:6px}
+.dot.ok{background:var(--ok)}.dot.err{background:var(--bad)}
+.kid{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.name{font-size:20px;font-weight:800}
+.pts{font-size:44px;font-weight:800;color:var(--gold);line-height:1;min-width:84px;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.row .lbl{width:100%;font-size:13px;color:var(--mute)}
+.add{border-color:var(--ok);color:var(--ok);font-weight:700}
+.sub{border-color:var(--bad);color:var(--bad);font-weight:700}
+.rw{background:var(--gold);border-color:var(--gold);color:#2b1d00;font-weight:700}
+.rw:disabled{opacity:.4;cursor:not-allowed}
+.log div,.list div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pos{color:var(--ok);font-weight:700}.neg{color:var(--bad);font-weight:700}
+input{font:inherit;width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:8px;direction:ltr;text-align:left}
+.empty{color:var(--mute);padding:20px;text-align:center;border:2px dashed var(--line);border-radius:14px}
+.x{border:0;background:none;color:var(--bad);padding:0 6px}
+main{padding-bottom:84px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
+nav button{flex:1;font-weight:700}
+nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.week{background:var(--ink);color:var(--bg);border-radius:18px;padding:16px;margin-bottom:14px}
+.week b{font-size:40px;color:var(--gold);display:block;line-height:1.1}
+.rk{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.rk .n{font-size:26px;font-weight:800;width:30px;text-align:center;color:var(--mute)}
+.rk:first-child .n{color:var(--gold)}
+.rk .m{flex:1}.rk .m small{display:block;color:var(--mute);font-size:13px}
+.rk .pts{font-size:32px;min-width:60px}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+#sheet[hidden]{display:none}
+#sheet .box{background:var(--card);border-radius:18px;padding:18px;width:100%;max-width:380px}
+#sheet label{display:block;margin-top:10px;font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>نقاط الأولاد</h1>
+  <div><span id="st"><span class="dot"></span>محلي</span> <button id="sync">مزامنة</button></div>
+</header>
+<section id="t-home"><div id="home"></div></section>
+<section id="t-kids" hidden>
+<div id="kids"></div>
+<button id="addKid">+ إضافة ولد</button>
+
+<h2>آخر الحركات</h2>
+<div class="log" id="log"></div>
+</section>
+<section id="t-set" hidden>
+<h2>الإعدادات</h2>
+<div class="row" style="margin-top:0">
+  <button id="addRule">+ إضافة قاعدة</button>
+  <button id="addRew">+ إضافة مكافأة</button>
+</div>
+<div class="list" id="cfg"></div>
+
+<h2>رابط المزامنة</h2>
+<input id="url" placeholder="https://script.google.com/macros/s/.../exec">
+<input id="key" placeholder="كلمة السر (نفس KEY في السكربت)">
+<button id="save">حفظ وسحب البيانات</button>
+</section>
+</main>
+<div id="sheet" hidden></div>
+<nav>
+<button data-tab="home">الرئيسية</button>
+<button data-tab="kids">الأولاد</button>
+<button data-tab="set">الإعدادات</button>
+</nav>
+
+<script>
+var S = { kids: [], rules: [{l:'ذاكر دروسه',v:5},{l:'ساعد في البيت',v:3},{l:'تأخر / شاكس',v:-2}],
+          rewards: [{l:'ساعة تابلت',c:20},{l:'آيس كريم',c:30}], log: [] };
+var CFG = { url: '', key: '' };
+var stEl = document.getElementById('st');
+
+function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+(function load(){
+  try { var d = JSON.parse(lsGet('kp-state')||'null'); if (d && d.kids) S = d; } catch(e){}
+  try { var c = JSON.parse(lsGet('kp-cfg')||'null'); if (c) CFG = c; } catch(e){}
+  document.getElementById('url').value = CFG.url||'';
+  document.getElementById('key').value = CFG.key||'';
+})();
+
+function status(t, cls){ stEl.innerHTML = '<span class="dot '+(cls||'')+'"></span>'+t; }
+
+function call(action){
+  if (!CFG.url) { status('محلي'); return Promise.resolve(null); }
+  status('جاري المزامنة…');
+  return fetch(CFG.url, { method:'POST', body: JSON.stringify({ key: CFG.key, action: action, state: S }) })
+    .then(function(r){ return r.json(); })
+    .then(function(r){
+      if (!r.ok) { status('كلمة السر غلط','err'); return null; }
+      status('متزامن','ok'); return r;
+    })
+    .catch(function(){ status('لا يوجد اتصال','err'); return null; });
+}
+
+function pull(){
+  return call('pull').then(function(r){
+    if (!r) return;
+    if (r.state && r.state.kids) { S = r.state; lsSet('kp-state', JSON.stringify(S)); render(); }
+    else if (S.kids.length) push();
+  });
+}
+function push(){ return call('push'); }
+function commit(){ lsSet('kp-state', JSON.stringify(S)); render(); push(); }
+
+function num(v){ return parseInt(String(v).replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632;}).replace('\u2212','-'),10); }
+function ask(title, fields, cb){
+  var sh = document.getElementById('sheet'), h = '<div class="box"><b>'+esc(title)+'</b>';
+  fields.forEach(function(f,i){ h += '<label>'+esc(f)+'<input id="f'+i+'" style="direction:rtl;text-align:right"></label>'; });
+  h += '<div class="row"><button class="rw" id="ok">'+(fields.length?'حفظ':'تأكيد')+'</button><button id="no">إلغاء</button></div></div>';
+  sh.innerHTML = h; sh.hidden = false;
+  function close(){ sh.hidden = true; sh.innerHTML = ''; }
+  function go(){ var v = fields.map(function(f,i){ return document.getElementById('f'+i).value.trim(); }); close(); cb(v); }
+  document.getElementById('ok').onclick = go;
+  document.getElementById('no').onclick = close;
+  sh.onkeydown = function(e){ if (e.key==='Enter') go(); if (e.key==='Escape') close(); };
+  if (fields.length) document.getElementById('f0').focus();
+}
+function kidName(id){ for (var i=0;i<S.kids.length;i++) if (S.kids[i].id===id) return S.kids[i].n; return ''; }
+
+function change(id, v, label){
+  S.kids.forEach(function(k){ if (k.id===id) k.p += v; });
+  S.log.unshift({ i: uid(), kid: id, l: label, a: v, ts: Date.now() });
+  S.log = S.log.slice(0,200);
+  commit();
+}
+
+function weekStart(){ var d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-((d.getDay()+1)%7)); return d.getTime(); }
+
+function renderHome(){
+  var ws = weekStart(), earned = {}, total = 0;
+  S.log.forEach(function(e){ if (e.ts >= ws && e.a > 0) { earned[e.kid] = (earned[e.kid]||0) + e.a; total += e.a; } });
+  var rw = S.rewards.slice().sort(function(a,b){ return a.c-b.c; });
+  var h = '<div class="week">النقاط اللي اتجمعت من يوم السبت<b>'+total+'</b></div>';
+  S.kids.slice().sort(function(a,b){ return b.p-a.p; }).forEach(function(k,i){
+    var next = null; rw.forEach(function(w){ if (!next && w.c > k.p) next = w; });
+    var line = !rw.length ? 'مفيش مكافآت متضافة'
+      : next ? 'باقي '+(next.c-k.p)+' على «'+esc(next.l)+'»'
+      : 'يقدر ياخد أي مكافأة';
+    h += '<div class="rk"><div class="n">'+(i+1)+'</div><div class="m"><b>'+esc(k.n)+'</b><small>'+line+'</small><small>الأسبوع ده: +'+(earned[k.id]||0)+'</small></div><div class="pts">'+k.p+'</div></div>';
+  });
+  document.getElementById('home').innerHTML = h + (S.kids.length ? '' : '<div class="empty">ضيف الأولاد من تبويب «الأولاد».</div>');
+}
+
+function show(t){
+  ['home','kids','set'].forEach(function(x){ document.getElementById('t-'+x).hidden = x!==t; });
+  document.querySelectorAll('nav button').forEach(function(b){ b.setAttribute('aria-current', b.dataset.tab===t); });
+  lsSet('kp-tab', t); window.scrollTo(0,0);
+}
+document.querySelector('nav').onclick = function(e){ if (e.target.dataset.tab) show(e.target.dataset.tab); };
+
+(function icon(){
+  try {
+    var c = document.createElement('canvas'); c.width = c.height = 180;
+    var x = c.getContext('2d'); x.fillStyle = '#17313a'; x.fillRect(0,0,180,180);
+    x.fillStyle = '#f2a900'; x.font = '120px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('\u2605', 90, 96);
+    document.getElementById('ico').href = c.toDataURL('image/png');
+  } catch(e){}
+})();
+
+function render(){
+  renderHome();
+  var kh = '';
+  S.kids.forEach(function(k){
+    kh += '<div class="kid"><div class="top"><div class="name">'+esc(k.n)+'</div><div class="pts">'+k.p+'</div>'
+      + '<button class="x" data-delkid="'+k.id+'" aria-label="حذف '+esc(k.n)+'">حذف</button></div>'
+      + '<div class="row"><span class="lbl">أضف أو اخصم</span>';
+    S.rules.forEach(function(r,i){
+      kh += '<button class="'+(r.v>0?'add':'sub')+'" data-k="'+k.id+'" data-r="'+i+'">'+esc(r.l)+' '+(r.v>0?'+':'')+r.v+'</button>';
+    });
+    kh += '</div>';
+    if (S.rewards.length){
+      kh += '<div class="row"><span class="lbl">استبدل بمكافأة</span>';
+      S.rewards.forEach(function(w,i){
+        kh += '<button class="rw" data-k="'+k.id+'" data-w="'+i+'"'+(k.p<w.c?' disabled':'')+'>'+esc(w.l)+' ('+w.c+')</button>';
+      });
+      kh += '</div>';
+    }
+    kh += '</div>';
+  });
+  document.getElementById('kids').innerHTML = kh || '<div class="empty">لسه مفيش أولاد. اضغط «إضافة ولد» وابدأ.</div>';
+
+  var lh = '';
+  S.log.slice(0,10).forEach(function(e){
+    lh += '<div><span>'+esc(kidName(e.kid))+': '+esc(e.l)+'</span><span class="'+(e.a>0?'pos':'neg')+'">'+(e.a>0?'+':'')+e.a+'</span></div>';
+  });
+  document.getElementById('log').innerHTML = lh || '<div class="empty">الحركات هتظهر هنا.</div>';
+
+  var ch = '';
+  S.rules.forEach(function(r,i){ ch += '<div><span>قاعدة: '+esc(r.l)+' ('+r.v+')</span><button class="x" data-delr="'+i+'">حذف</button></div>'; });
+  S.rewards.forEach(function(w,i){ ch += '<div><span>مكافأة: '+esc(w.l)+' ('+w.c+' نقطة)</span><button class="x" data-delw="'+i+'">حذف</button></div>'; });
+  document.getElementById('cfg').innerHTML = ch;
+}
+
+document.addEventListener('click', function(e){
+  var d = e.target.dataset; if (!d) return;
+  if (d.r !== undefined && d.k) { var r = S.rules[d.r]; change(d.k, r.v, r.l); }
+  else if (d.w !== undefined && d.k) { var w = S.rewards[d.w]; change(d.k, -w.c, 'مكافأة: '+w.l); }
+  else if (d.delkid) { ask('تحذف '+kidName(d.delkid)+'؟', [], function(){ S.kids = S.kids.filter(function(k){return k.id!==d.delkid;}); commit(); }); }
+  else if (d.delr !== undefined) { S.rules.splice(d.delr,1); commit(); }
+  else if (d.delw !== undefined) { S.rewards.splice(d.delw,1); commit(); }
+});
+
+document.getElementById('addKid').onclick = function(){
+  ask('إضافة ولد', ['اسم الولد'], function(v){ if (v[0]) { S.kids.push({ id: uid(), n: v[0], p: 0 }); commit(); } });
+};
+document.getElementById('addRule').onclick = function(){
+  ask('إضافة قاعدة', ['اسم القاعدة (مثال: رتّب سريره)','كام نقطة؟ (اكتب - قبل الرقم للخصم)'], function(v){
+    var n = num(v[1]); if (v[0] && n) { S.rules.push({ l: v[0], v: n }); commit(); } });
+};
+document.getElementById('addRew').onclick = function(){
+  ask('إضافة مكافأة', ['اسم المكافأة','تكلفتها بالنقاط'], function(v){
+    var n = num(v[1]); if (v[0] && n > 0) { S.rewards.push({ l: v[0], c: n }); commit(); } });
+};
+document.getElementById('save').onclick = function(){
+  CFG = { url: document.getElementById('url').value.trim(), key: document.getElementById('key').value.trim() };
+  lsSet('kp-cfg', JSON.stringify(CFG)); pull();
+};
+document.getElementById('sync').onclick = pull;
+
+show(lsGet('kp-tab')||'home');
+render();
+if (CFG.url) pull();
+</script>
+</body>
+</html>
