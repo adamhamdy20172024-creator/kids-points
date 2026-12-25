@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" id="ico">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e9f0ee;--card:#fff;--ink:#17313a;--mute:#5f7a80;--gold:#f2a900;--ok:#1f8a5b;--bad:#c2410c;--line:#cfdcd9}
+:root{--bg:#e9f0ee;--card:#fff;--ink:#17313a;--mute:#5f7a80;--gold:#d99a1c;--ok:#1f8a5b;--bad:#c2410c;--line:#cfdcd9}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1f24;--card:#183039;--ink:#e8f1ef;--mute:#9bb5b9;--line:#2b4650}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;line-height:1.5}
@@ -40,10 +40,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 input{font:inherit;width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:8px;direction:ltr;text-align:left}
 .empty{color:var(--mute);padding:20px;text-align:center;border:2px dashed var(--line);border-radius:14px}
 .x{border:0;background:none;color:var(--bad);padding:0 6px}
-main{padding-bottom:84px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
-nav button{flex:1;font-weight:700}
-nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .week{background:var(--ink);color:var(--bg);border-radius:18px;padding:16px;margin-bottom:14px}
 .week b{font-size:40px;color:var(--gold);display:block;line-height:1.1}
 .rk{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
@@ -55,15 +51,44 @@ nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color
 #sheet[hidden]{display:none}
 #sheet .box{background:var(--card);border-radius:18px;padding:18px;width:100%;max-width:380px}
 #sheet label{display:block;margin-top:10px;font-size:14px;color:var(--mute)}
+.av{width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--bg);color:var(--ink);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;padding:0;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.tint small,.tint .n,.tint .pts,.rk.tint:first-child .n{color:inherit!important}
+.tint .x{background:var(--card);border-radius:8px}
+.kid .top{border-radius:12px;padding:8px}.kid .name{flex:1}
+input[type=color]{width:44px;height:34px;padding:2px;margin:0;cursor:pointer}
+#menu{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:5}#menu[hidden]{display:none}
+.side{position:absolute;top:calc(60px + env(safe-area-inset-top,0px));inset-inline-end:max(12px,calc(50% - 348px));width:180px;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.side button{font-size:14px;font-weight:700;text-align:start}
+.side button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.side{animation:pop .22s ease-out}.side button{animation:in .25s ease-out backwards}
+.side button:nth-child(2){animation-delay:.03s}.side button:nth-child(3){animation-delay:.06s}.side button:nth-child(4){animation-delay:.09s}.side button:nth-child(5){animation-delay:.12s}.side button:nth-child(6){animation-delay:.15s}}
+@keyframes pop{from{opacity:0;transform:translateY(-10px) scale(.95)}}@keyframes in{from{opacity:0;transform:translateX(-12px)}}
+#prize{position:fixed;inset:0;z-index:9;background:var(--bg);overflow:auto;padding:24px 16px;text-align:center}#prize[hidden]{display:none}
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:380px;margin:14px auto}
+.ideas div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;font-size:13px}.ideas b{display:block;font-size:30px}
+.ball{width:150px;height:150px;margin:14px auto;border-radius:50%;background:linear-gradient(#e8445a 48%,#17313a 48% 52%,#fff 52%);border:4px solid #17313a}
+.gift{font-size:64px;margin-top:14px}
+@media (prefers-reduced-motion:no-preference){.ball{animation:shake 1.2s ease-in-out}.gift{animation:open .5s ease-out}}
+@keyframes shake{20%,60%{transform:rotate(-18deg)}40%,80%{transform:rotate(18deg)}}@keyframes open{from{transform:scale(.2);opacity:0}}
+.av{font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}.grid button{padding:0;height:44px;font-size:26px}
+.late{border:2px solid var(--bad);border-radius:14px;padding:10px;margin-bottom:12px;font-weight:700}
+#gate{position:fixed;inset:0;z-index:20;background:var(--bg);padding:80px 20px;text-align:center}#gate[hidden]{display:none}#gate input{max-width:280px;margin:8px auto;display:block}#gate button{min-width:210px}#gate p{max-width:320px;margin:10px auto;color:var(--mute)}
+.side button:nth-child(n+6){animation-delay:.15s}
+.week b{color:inherit}
+.codebox input{border:0;background:none;text-align:center;font-size:22px;font-weight:800;letter-spacing:3px;margin:0}
+.pickkid{width:100%;text-align:start}.pickkid[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+[data-sex][aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </style>
 </head>
 <body>
 <main>
 <header>
   <h1>نقاط الأولاد</h1>
-  <div><span id="st"><span class="dot"></span>محلي</span> <button id="sync">مزامنة</button></div>
+  <div><span id="st"><span class="dot"></span>محلي</span> <button id="sync">مزامنة</button> <button id="menuBtn" aria-label="القايمة">☰</button></div>
 </header>
-<section id="t-home"><div id="home"></div></section>
+<section id="t-home"><div id="home"></div><button class="rw" id="endWeek" style="width:100%;margin-top:14px;padding:12px">إنهاء الأسبوع</button></section>
 <section id="t-kids" hidden>
 <div id="kids"></div>
 <button id="addKid">+ إضافة ولد</button>
@@ -78,19 +103,28 @@ nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color
   <button id="addRew">+ إضافة مكافأة</button>
 </div>
 <div class="list" id="cfg"></div>
-
-<h2>رابط المزامنة</h2>
+</section>
+<section id="t-kc" hidden><h2>لون الولد</h2><div id="kidcolors"></div></section>
+<section id="t-look" hidden><h2>شكل البرنامج</h2><div class="row"><button id="bw">مع الأبيض</button><button id="bk">مع الأسود</button></div><div class="grid" id="colors"></div><p>لون من اختيارك <input type="color" id="own"></p><button id="orig">الشكل الأصلي</button></section>
+<section id="t-sync" hidden>
+<h2>إعدادات المزامنة</h2>
 <input id="url" placeholder="https://script.google.com/macros/s/.../exec">
 <input id="key" placeholder="كلمة السر (نفس KEY في السكربت)">
 <button id="save">حفظ وسحب البيانات</button>
 </section>
 </main>
 <div id="sheet" hidden></div>
-<nav>
+<div id="prize" hidden></div>
+<div id="gate"><h2 id="gateTitle">إنشاء كلمة سر البرنامج</h2><p id="gateHint">أول مرة: اختار كلمة سر من 4 أحرف أو أرقام على الأقل.</p><input id="gatePw" type="password" autocomplete="new-password" aria-label="كلمة السر"><input id="gatePw2" type="password" autocomplete="new-password" aria-label="تأكيد كلمة السر" placeholder="أكد كلمة السر"><br><button class="rw" id="gateBtn">حفظ كلمة السر والدخول</button><p id="gmsg" role="status"></p></div>
+<nav id="menu" hidden aria-label="القايمة"><div class="side">
 <button data-tab="home">الرئيسية</button>
 <button data-tab="kids">الأولاد</button>
 <button data-tab="set">الإعدادات</button>
-</nav>
+<button data-tab="kc">لون الولد</button>
+<button data-tab="look">شكل البرنامج</button>
+<button data-tab="sync">إعدادات المزامنة</button>
+<button id="secure">الأمان وتغيير كلمة السر</button>
+</div></nav>
 
 <script>
 var S = { kids: [], rules: [{l:'ذاكر دروسه',v:5},{l:'ساعد في البيت',v:3},{l:'تأخر / شاكس',v:-2}],
@@ -168,23 +202,29 @@ function renderHome(){
     var line = !rw.length ? 'مفيش مكافآت متضافة'
       : next ? 'باقي '+(next.c-k.p)+' على «'+esc(next.l)+'»'
       : 'يقدر ياخد أي مكافأة';
-    h += '<div class="rk"><div class="n">'+(i+1)+'</div><div class="m"><b>'+esc(k.n)+'</b><small>'+line+'</small><small>الأسبوع ده: +'+(earned[k.id]||0)+'</small></div><div class="pts">'+k.p+'</div></div>';
+    h += '<div class="rk'+' tint'+'"'+tint(k)+'><div class="n">'+(i+1)+'</div><span class="av">'+face(k)+'</span><div class="m"><b>'+esc(k.n)+'</b><small>'+line+'</small><small>الأسبوع ده: +'+(earned[k.id]||0)+'</small></div><div class="pts">'+k.p+'</div></div>';
   });
+  var today = new Date().toDateString();
+  var late = S.kids.filter(function(k){ return !S.log.some(function(e){ return e.kid===k.id && new Date(e.ts).toDateString()===today; }); });
+  if (late.length) h = '<div class="late">⏰ إنت متأخر! لسه ما سجلتش حاجة النهارده لـ: '+late.map(function(k){ return esc(k.n); }).join('، ')+'</div>' + h;
   document.getElementById('home').innerHTML = h + (S.kids.length ? '' : '<div class="empty">ضيف الأولاد من تبويب «الأولاد».</div>');
 }
 
 function show(t){
-  ['home','kids','set'].forEach(function(x){ document.getElementById('t-'+x).hidden = x!==t; });
+  ['home','kids','set','kc','look','sync'].forEach(function(x){ document.getElementById('t-'+x).hidden = x!==t; });
   document.querySelectorAll('nav button').forEach(function(b){ b.setAttribute('aria-current', b.dataset.tab===t); });
   lsSet('kp-tab', t); window.scrollTo(0,0);
 }
-document.querySelector('nav').onclick = function(e){ if (e.target.dataset.tab) show(e.target.dataset.tab); };
+document.querySelector('nav').onclick = function(e){
+  if (e.target.dataset.tab) show(e.target.dataset.tab);
+  if (e.target === this || e.target.tagName === 'BUTTON') this.hidden = true;
+};
 
 (function icon(){
   try {
     var c = document.createElement('canvas'); c.width = c.height = 180;
     var x = c.getContext('2d'); x.fillStyle = '#17313a'; x.fillRect(0,0,180,180);
-    x.fillStyle = '#f2a900'; x.font = '120px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('\u2605', 90, 96);
+    x.fillStyle = '#d99a1c'; x.font = '120px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('\u2605', 90, 96);
     document.getElementById('ico').href = c.toDataURL('image/png');
   } catch(e){}
 })();
@@ -193,7 +233,7 @@ function render(){
   renderHome();
   var kh = '';
   S.kids.forEach(function(k){
-    kh += '<div class="kid"><div class="top"><div class="name">'+esc(k.n)+'</div><div class="pts">'+k.p+'</div>'
+    kh += '<div class="kid"><div class="top'+' tint'+'"'+tint(k)+'><button class="av" data-pic="'+k.id+'" aria-label="صورة '+esc(k.n)+'">'+face(k)+'</button><div class="name">'+esc(k.n)+'</div><div class="pts">'+k.p+'</div>'
       + '<button class="x" data-delkid="'+k.id+'" aria-label="حذف '+esc(k.n)+'">حذف</button></div>'
       + '<div class="row"><span class="lbl">أضف أو اخصم</span>';
     S.rules.forEach(function(r,i){
@@ -210,6 +250,14 @@ function render(){
     kh += '</div>';
   });
   document.getElementById('kids').innerHTML = kh || '<div class="empty">لسه مفيش أولاد. اضغط «إضافة ولد» وابدأ.</div>';
+
+  var sel = S.kids.filter(function(k){ return k.id===selKid; })[0] || S.kids[0]; selKid = sel && sel.id;
+  document.getElementById('kidcolors').innerHTML = sel ? S.kids.map(function(k){
+    return '<button class="rk tint pickkid" data-sel="'+k.id+'" aria-pressed="'+(k===sel)+'"'+tint(k)+'><span class="av">'+face(k)+'</span><b class="m">'+esc(k.n)+'</b>'+(k===sel?'<b>✓</b>':'')+'</button>';
+  }).join('') + '<h2>لون '+esc(sel.n)+'</h2><div class="row"><button data-sex="m" aria-pressed="'+(sex(sel)==='m')+'">👦 ولد</button><button data-sex="f" aria-pressed="'+(sex(sel)==='f')+'">👧 بنت</button></div><div class="grid">'
+    + (sex(sel)==='f' ? '#ff4d6d #ff758f #ff8fab #f15bb5 #e91e63 #d63384 #c2185b #ff6f91 #f78fb3 #ce93d8 #b388eb #9b5de5 #7950f2 #8e24aa #5c7cfa #00bbf9 #4dd0c4 #00c2c7 #81c784 #ffb3a7 #ff8a65 #ff9f1c #ffca3a #e63946' : '#0d47a1 #1565c0 #1e88e5 #3a86ff #00a8e8 #00bbf9 #0097a7 #00c2c7 #00897b #00b894 #2e7d32 #43a047 #80c918 #5c7cfa #3949ab #283593 #455a64 #263238 #e63946 #c62828 #ff5a36 #ff7b00 #ff9f1c #ffca3a').split(' ').map(function(c){
+      return '<button data-kc="'+sel.id+'" data-c="'+c+'" aria-label="لون '+c+'" style="background:'+c+';border-radius:50%;border:3px solid '+(col(sel)===c?'var(--ink)':'#fff')+'"></button>';
+    }).join('') + '</div>' : '<div class="empty">ضيف الأولاد الأول من تبويب «الأولاد».</div>';
 
   var lh = '';
   S.log.slice(0,10).forEach(function(e){
@@ -248,6 +296,230 @@ document.getElementById('save').onclick = function(){
   lsSet('kp-cfg', JSON.stringify(CFG)); pull();
 };
 document.getElementById('sync').onclick = pull;
+
+var selKid, PICS = {}; try { PICS = JSON.parse(lsGet('kp-pics')||'{}') || {}; } catch(e){}
+function face(k){ return PICS[k.id] ? '<img alt="" style="pointer-events:none" src="'+esc(PICS[k.id])+'">' : k.g === 'f' ? '👧' : k.g === 'm' ? '👦' : k.g ? esc(k.g) : '📷'; }
+function col(k){
+  if (/^#[0-9a-f]{6}$/i.test(k.color)) return k.color;
+  var p = ['#3b73d9','#d6336c','#12806a','#7950c7','#e8590c','#0c8599','#c2255c','#6aab5c'];
+  return p[Math.max(0, S.kids.indexOf(k)) % p.length];
+}
+function sex(k){ return k.sex || (k.g === 'f' || k.g === '👧' || k.g === '🪆' ? 'f' : 'm'); }
+function tint(k){
+  var c = col(k), n = parseInt(c.slice(1),16), dark = (n>>16)*.3+(n>>8&255)*.6+(n&255)*.1 < 140;
+  return ' style="background:'+c+';color:'+(dark?'#fff':'#17313a')+'"';
+}
+var picker = document.createElement('input'), picId; picker.type = 'file'; picker.accept = 'image/*';
+picker.onchange = function(){
+  var f = picker.files[0]; if (!f) return;
+  var im = new Image();
+  im.onload = function(){
+    var c = document.createElement('canvas'); c.width = c.height = 96;
+    var m = Math.min(im.width, im.height);
+    c.getContext('2d').drawImage(im, (im.width-m)/2, (im.height-m)/2, m, m, 0, 0, 96, 96);
+    PICS[picId] = c.toDataURL('image/jpeg', .8); lsSet('kp-pics', JSON.stringify(PICS)); render();
+    URL.revokeObjectURL(im.src);
+  };
+  im.src = URL.createObjectURL(f); picker.value = '';
+};
+document.addEventListener('click', function(e){ if (e.target.dataset.pic) { picId = e.target.dataset.pic; choose(); } });
+document.addEventListener('change', function(e){
+  var id = e.target.dataset.color; if (!id) return;
+  S.kids.forEach(function(k){ if (k.id===id) k.color = e.target.value; }); commit();
+});
+
+function choose(){
+  var sh = document.getElementById('sheet');
+  sh.innerHTML = '<div class="box"><b>اختار صورة</b><div class="grid">'+['👦','👧','🐉','🪆','🦁','🐼','🦄','🚀','⚽','🚗','🦖','🐱','🐰','🦋','👑','🤖','🐬','🌟'].map(function(x){ return '<button>'+x+'</button>'; }).join('')+'</div><div class="row"><button class="rw" id="file">من ملفات الجهاز</button><button id="close">إلغاء</button></div></div>';
+  sh.hidden = false;
+  sh.querySelector('.grid').onclick = function(e){
+    if (e.target.tagName !== 'BUTTON') return;
+    delete PICS[picId]; lsSet('kp-pics', JSON.stringify(PICS));
+    S.kids.forEach(function(k){ if (k.id===picId) k.g = e.target.textContent; });
+    sh.hidden = true; commit();
+  };
+  document.getElementById('file').onclick = function(){ sh.hidden = true; picker.click(); };
+  document.getElementById('close').onclick = function(){ sh.hidden = true; };
+}
+function theme(c){
+  var st = document.documentElement.style, saved = lsGet('kp-base'), black = saved === null || saved === 'black';
+  ['--bg','--card','--ink','--line','--mute'].forEach(function(v){ st.removeProperty(v); });
+  if (!/^#[0-9a-f]{6}$/i.test(c)) c = '#d99a1c';
+  var n = parseInt(c.slice(1),16), r = n>>16, g = n>>8&255, b = n&255, l = r*.3+g*.6+b*.1;
+  var f = black ? (l < 160 ? (160-l)/(255-l) : 0) : (l > 120 ? (l-120)/l : 0), to = black ? 255 : 0;
+  function m(x){ return Math.round(x+(to-x)*f); }
+  st.setProperty('--bg', black ? '#000' : '#fff'); st.setProperty('--card', black ? '#141414' : '#fff');
+  st.setProperty('--ink','rgb('+m(r)+','+m(g)+','+m(b)+')'); st.setProperty('--line',c); st.setProperty('--mute', black ? '#bbb' : '#566');
+}
+'ff6b8b f7768e e85d75 d6336c c2255c a61e4d ff8787 fa7268 ff922b f76707 e8590c d9480f f4a261 e9a23b d99a1c d4a017 94b447 6aab5c 40a878 2a9d8f 12806a 0f766e 14a3a8 0c8599 38b6d8 2b9ed8 4a8fe7 3b73d9 1d5fbf 1e4e8c 264873 5c6bc0 6c5ce7 7950c7 8e5bd6 9c46b5 b5549f d46ab0 e27d9a b56576 9d6b53 7f5539 6d6875 52796f 457b9d 355070 2f3e46 6b2d5c'.split(' ').forEach(function(x){
+  var b = document.createElement('button'), c = '#'+x;
+  b.style.cssText = 'background:'+c+';border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18)'; b.setAttribute('aria-label','لون '+c);
+  b.onclick = function(){ lsSet('kp-theme',c); theme(c); };
+  document.getElementById('colors').appendChild(b);
+});
+document.getElementById('own').oninput = function(e){ lsSet('kp-theme', e.target.value); theme(e.target.value); };
+document.getElementById('orig').onclick = function(){ lsSet('kp-theme',''); lsSet('kp-base','black'); theme(''); };
+['bw','bk'].forEach(function(id){
+  document.getElementById(id).onclick = function(){ lsSet('kp-base', id==='bk' ? 'black' : ''); theme(lsGet('kp-theme')); };
+});
+theme(lsGet('kp-theme'));
+
+
+var gate = document.getElementById('gate');
+var gatePw = document.getElementById('gatePw');
+var gatePw2 = document.getElementById('gatePw2');
+
+function passwordRecord(){
+  var raw = lsGet('kp-pw');
+  if (!raw) return null;
+  try {
+    var parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object') return parsed;
+  } catch(e){}
+  return raw;
+}
+function bytesToHex(bytes){
+  return Array.from(new Uint8Array(bytes)).map(function(n){ return n.toString(16).padStart(2,'0'); }).join('');
+}
+function hashPassword(password, salt){
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + password))
+    .then(function(hash){ return bytesToHex(hash); });
+}
+function savePassword(password){
+  var saltBytes = new Uint8Array(16);
+  crypto.getRandomValues(saltBytes);
+  var salt = bytesToHex(saltBytes);
+  return hashPassword(password, salt).then(function(hash){
+    lsSet('kp-pw', JSON.stringify({salt:salt, hash:hash}));
+  });
+}
+function verifyPassword(password){
+  var stored = passwordRecord();
+  if (!stored) return Promise.resolve(false);
+
+  // Support and securely migrate a password saved by the earlier, unfinished version.
+  if (typeof stored === 'string') {
+    if (password !== stored) return Promise.resolve(false);
+    return savePassword(password).then(function(){ return true; });
+  }
+  if (!stored.salt || !stored.hash) return Promise.resolve(false);
+  return hashPassword(password, stored.salt).then(function(hash){ return hash === stored.hash; });
+}
+function enterProgram(){
+  gate.hidden = true;
+  gatePw.value = '';
+  gatePw2.value = '';
+  document.getElementById('gmsg').textContent = '';
+}
+function setupGate(){
+  var firstTime = !lsGet('kp-pw');
+  document.getElementById('gateTitle').textContent = firstTime ? 'إنشاء كلمة سر البرنامج' : 'افتح برنامج نقاط الأولاد';
+  document.getElementById('gateHint').textContent = firstTime
+    ? 'أول مرة: اختار كلمة سر من 4 أحرف أو أرقام على الأقل.'
+    : 'اكتب كلمة السر للدخول إلى البرنامج.';
+  gatePw2.hidden = !firstTime;
+  gatePw2.style.display = firstTime ? 'block' : 'none';
+  gatePw.autocomplete = firstTime ? 'new-password' : 'current-password';
+  document.getElementById('gateBtn').textContent = firstTime ? 'حفظ كلمة السر والدخول' : 'دخول';
+  gate.hidden = false;
+  setTimeout(function(){ gatePw.focus(); }, 50);
+}
+document.getElementById('gateBtn').onclick = function(){
+  var firstTime = !lsGet('kp-pw');
+  var password = gatePw.value;
+  var msg = document.getElementById('gmsg');
+  if (firstTime) {
+    if (password.length < 4) { msg.textContent = 'كلمة السر لازم تكون 4 أحرف أو أرقام على الأقل.'; return; }
+    if (password !== gatePw2.value) { msg.textContent = 'تأكيد كلمة السر غير مطابق.'; return; }
+    savePassword(password).then(enterProgram).catch(function(){ msg.textContent = 'تعذر حفظ كلمة السر على هذا المتصفح.'; });
+  } else {
+    verifyPassword(password).then(function(ok){
+      if (ok) enterProgram();
+      else { msg.textContent = 'كلمة السر غير صحيحة. حاول مرة أخرى.'; gatePw.select(); }
+    }).catch(function(){ msg.textContent = 'تعذر التحقق من كلمة السر على هذا المتصفح.'; });
+  }
+};
+gatePw.addEventListener('keydown', function(e){ if (e.key === 'Enter') document.getElementById('gateBtn').click(); });
+gatePw2.addEventListener('keydown', function(e){ if (e.key === 'Enter') document.getElementById('gateBtn').click(); });
+
+function askPw(title, cb){
+  var value = prompt(title);
+  if (value !== null) cb(value);
+}
+function newPw(){
+  askPw('كلمة سر جديدة (4 أحرف أو أرقام على الأقل)', function(v){
+    if (v.length < 4) { alert('كلمة السر لازم تكون 4 أحرف أو أرقام على الأقل.'); return newPw(); }
+    askPw('أكد كلمة السر الجديدة', function(confirm){
+      if (v !== confirm) { alert('كلمتا السر غير متطابقتين.'); return newPw(); }
+      savePassword(v).then(function(){ alert('تم تغيير كلمة السر بنجاح.'); });
+    });
+  });
+}
+function changePw(){
+  if (!lsGet('kp-pw')) { newPw(); return; }
+  askPw('اكتب كلمة السر الحالية', function(v){
+    verifyPassword(v).then(function(ok){
+      if (ok) newPw();
+      else { alert('كلمة السر الحالية غير صحيحة.'); changePw(); }
+    });
+  });
+}
+function lock(){
+  gatePw2.style.display = 'none';
+  gatePw2.hidden = true;
+  setupGate();
+}
+function reset(){
+  ask('نصفّر نقاط الأسبوع وسجل الحركات؟ الأولاد والقواعد هيفضلوا', [], function(){
+    S.kids.forEach(function(k){ k.p = 0; }); S.log = []; commit();
+  });
+}
+document.addEventListener('click', function(e){
+  var d = e.target.dataset; if (!d.kc) return;
+  S.kids.forEach(function(k){ if (k.id===d.kc) k.color = d.c; }); commit();
+});
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-sel]'); if (b) { selKid = b.dataset.sel; render(); }
+});
+document.addEventListener('click', function(e){
+  var x = e.target.dataset.sex; if (!x) return;
+  S.kids.forEach(function(k){ if (k.id===selKid) k.sex = x; }); commit();
+});
+function hide(){ document.getElementById('menu').hidden = true; }
+var IDEAS = [['🍦','آيس كريم'],['🍕','بيتزا'],['🎮','ساعة لعب'],['🎬','فيلم وفشار'],['🚲','خروجة للنادي'],['📚','قصة جديدة'],['🎨','أدوات رسم'],['🌙','سهرة نص ساعة'],['⚽','ماتش مع بابا'],['🏊','يوم في حمام السباحة'],['🧁','نعمل كب كيك سوا'],['🧩','لعبة بازل'],['🎡','يوم ملاهي'],['👑','يختار أكلة اليوم'],['⛺','خيمة في البيت']];
+function prizes(done){
+  var box = document.getElementById('prize'), i = 0;
+  var all = IDEAS.concat(S.rewards.map(function(w){ return ['🎁', w.l]; }));
+  function start(){
+    var who = S.kids[i] ? ' لـ'+esc(S.kids[i].n) : '';
+    box.innerHTML = '<h2>صندوق المكافآت</h2><div class="ideas">'+all.map(function(p){ return '<div><b>'+p[0]+'</b>'+esc(p[1])+'</div>'; }).join('')+'</div><button class="rw" id="draw">هات كورة'+who+'</button> <button id="skip">تخطي</button>';
+    document.getElementById('skip').onclick = end;
+    document.getElementById('draw').onclick = function(){
+      var p = all[Math.floor(Math.random()*all.length)];
+      box.innerHTML = '<h2>الكورة بتتفتح…</h2><div class="ball"></div>';
+      box.scrollTop = 0;
+      setTimeout(function(){
+        box.innerHTML = '<div class="gift">'+p[0]+'</div><h2>مبروك'+(S.kids[i]?' يا '+esc(S.kids[i].n):'')+'! كسبت '+esc(p[1])+'</h2><button class="rw" id="next">كمّل</button>';
+        document.getElementById('next').onclick = function(){ i++; if (i < S.kids.length) start(); else end(); };
+      }, 1300);
+    };
+  }
+  function end(){ box.hidden = true; done(); }
+  box.hidden = false; start();
+}
+
+function endWeek(){
+  ask('الأسبوع خلص. قيّم البرنامج من 1 لـ 5', ['التقييم','رأيك (اختياري)'], function(v){
+    var n = num(v[0]); if (!(n >= 1 && n <= 5)) return endWeek();
+    S.ratings = (S.ratings||[]).concat({ n: n, t: v[1], ts: Date.now() }).slice(-20);
+    commit(); reset();
+  });
+}
+document.getElementById('menuBtn').onclick = function(){ var m = document.getElementById('menu'); m.hidden = !m.hidden; };
+document.getElementById('endWeek').onclick = function(){ hide(); prizes(endWeek); };
+document.getElementById('secure').onclick = function(){ hide(); changePw(); };
+var SECURITY = true;
+setupGate();
 
 show(lsGet('kp-tab')||'home');
 render();
